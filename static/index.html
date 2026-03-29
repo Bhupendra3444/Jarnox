@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jarnox Stock Intelligence</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h1>Jarnox<span class="highlight">IQ</span></h1>
+                <p>Stock Intelligence</p>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search stocks...">
+            </div>
+            <div class="companies-list" id="companiesList">
+                <!-- Companies will be injected here via JS -->
+                <div class="loading-spinner sidebar-spinner"></div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="stock-info" id="stockHeader">
+                    <h2 id="stockTitle">Select a Stock</h2>
+                    <div class="price-badge" id="currentPrice Badge">--</div>
+                </div>
+                <div class="controls">
+                    <select id="compareStock" class="glass-select">
+                        <option value="">Compare with...</option>
+                    </select>
+                    <div class="period-filters" id="periodFilters">
+                        <button class="filter-btn active" data-period="1mo">30D</button>
+                        <button class="filter-btn" data-period="3mo">90D</button>
+                        <button class="filter-btn" data-period="1y">1Y</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Metrics Cards -->
+            <div class="metrics-grid" id="metricsGrid">
+                <div class="metric-card glass-panel">
+                    <span class="metric-label">52-Week High</span>
+                    <h3 id="high52">--</h3>
+                </div>
+                <div class="metric-card glass-panel">
+                    <span class="metric-label">52-Week Low</span>
+                    <h3 id="low52">--</h3>
+                </div>
+                <div class="metric-card glass-panel">
+                    <span class="metric-label">Average Close</span>
+                    <h3 id="avgClose">--</h3>
+                </div>
+                <div class="metric-card glass-panel">
+                    <span class="metric-label">Volatility Score</span>
+                    <h3 id="volatility">--</h3>
+                </div>
+            </div>
+
+            <!-- Chart Area -->
+            <div class="chart-container glass-panel">
+                <div class="chart-header">
+                    <h3>Price Trend</h3>
+                    <button id="predictBtn" class="predict-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        AI Predict (7 Days)
+                    </button>
+                </div>
+                <!-- Loading overlay -->
+                <div id="chartLoading" class="loading-overlay" style="display: none;">
+                    <div class="loading-spinner"></div>
+                </div>
+                <canvas id="stockChart"></canvas>
+            </div>
+            
+            <div id="compareStats" class="compare-stats glass-panel" style="display: none;">
+                <h4>Comparison Insights</h4>
+                <p>Correlation Coefficient: <strong id="correlationValue">--</strong></p>
+                <small class="hintText">A value close to 1 means they move together, close to -1 means they move in opposite directions.</small>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
